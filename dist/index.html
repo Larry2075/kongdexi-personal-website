@@ -7,10 +7,10 @@
   <meta name="description" content="孔德曦的 IP 编导作品集。以大岚的家为例，看三条短视频的选题、分镜、拍摄和项目成果。">
   <title>孔德曦 · IP 编导作品集</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=folio-26">
+  <link rel="stylesheet" href="style.css?v=folio-films-1">
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){document.documentElement.classList.add('opening');window.openingFallback=setTimeout(()=>document.documentElement.classList.remove('opening','opening-exit'),5000)}</script>
   <script src="intro.js" defer></script>
-  <script src="motion.js?v=folio-26" defer></script>
+  <script src="motion.js?v=folio-films-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#works">跳至代表作品</a>
@@ -34,7 +34,7 @@
     <div class="wrap bar-in">
       <a href="#home" class="brand" aria-label="孔德曦，回到首页"><svg aria-hidden="true"><use href="#wordmark"/></svg></a>
       <nav aria-label="作品集导航" id="nav">
-        <a href="#works">代表作品</a><a href="#process">编导现场</a><a href="#results">项目成果</a><a href="#lab">个人实验</a>
+        <a href="#works">代表作品</a><a href="#process">编导现场</a><a href="#results">项目成果</a><a href="#lab">自制工具</a>
       </nav>
       <div class="bar-end">
         <a class="top-link" href="#contact">联系我 <svg class="icon"><use href="#out"/></svg></a>
@@ -165,30 +165,31 @@
       </div>
       <div class="desk">
         <div class="contact-sheet" id="workspace">
-          <button type="button" data-proof="set" aria-label="放大查看拍摄现场">
-            <img data-src="assets/images/set-entry.avif" width="720" height="1257" alt="拍摄前整理玄关的抽拉鞋架" loading="lazy" decoding="async">
-            <img data-src="assets/images/set-air.avif" width="720" height="1263" alt="现场调整空气净化器的位置" loading="lazy" decoding="async">
+          <button type="button" data-proof="research" aria-label="放大查看选题库">
+            <img class="note-preview" data-src="assets/proofs/topics.avif" loading="lazy" decoding="async" alt="选题库 · 按创作时间整理">
+            <img hidden data-src="assets/images/set-entry.avif" width="720" height="1257" alt="拍摄前整理玄关的抽拉鞋架" loading="lazy" decoding="async">
+            <img hidden data-src="assets/images/set-air.avif" width="720" height="1263" alt="现场调整空气净化器的位置" loading="lazy" decoding="async">
             <span class="expand"><svg class="icon"><use href="#out"/></svg></span>
           </button>
-          <div class="cap"><span>大岚的家 · 实景拍摄</span><span>ON SET &nbsp; / &nbsp; 2026</span></div>
+          <div class="cap"><span>选题库 · 按创作时间整理</span><span>RESEARCH &nbsp; / &nbsp; 2026</span></div>
         </div>
         <div id="notes" class="notes">
-          <details name="method" open>
-            <summary><small>01</small><h3>先让镜头替产品说话</h3><svg class="icon"><use href="#plus"/></svg></summary>
-            <p>给苏泊尔拍吸尘器，最有说服力的动作是把地刷翻过来。先拍旧滚刷上缠满的毛。用新机器吸完整屋，再把滚刷翻到同一个角度，让观众自己看。</p>
-            <button class="text-link" data-work="3" data-frame="9">看这组对比镜头 <svg class="icon"><use href="#out"/></svg></button>
-          </details>
-          <details name="method">
-            <summary><small>02</small><h3>选题时想想，谁会转给谁？</h3><svg class="icon"><use href="#plus"/></svg></summary>
+          <details name="method" data-note="research" open>
+            <summary><small>01</small><h3>选题时想想，谁会转给谁？</h3><svg class="icon"><use href="#plus"/></svg></summary>
             <p>一个准备装修的人，能把这条视频直接发给设计师吗？我拆了 30 条家装热门视频，把反复出现的尺寸、收纳和清洁问题，整理成能拿去谈方案的清单。</p>
             <div class="note-links"><button class="text-link" data-proof="research">翻选题库 <svg class="icon"><use href="#out"/></svg></button><a class="text-link" href="research/index.html" target="_blank" rel="noopener noreferrer">4 个标杆账号拆解 <svg class="icon"><use href="#out"/></svg></a></div>
           </details>
-          <details name="method">
-            <summary><small>03</small><h3>把一句口播拆成一组动作</h3><svg class="icon"><use href="#plus"/></svg></summary>
+          <details name="method" data-note="scripts">
+            <summary><small>02</small><h3>把一句口播拆成一组动作</h3><svg class="icon"><use href="#plus"/></svg></summary>
             <p>「给扫地机大爷安排专属单间」，这句话要分两步拍。先给柜子里预留的水电一个特写，再跟着机器回到基站。工程图上的几个点位，就成了它自己回家洗澡的故事。</p>
             <button class="text-link" data-proof="scripts">看六列分镜脚本 <svg class="icon"><use href="#out"/></svg></button>
           </details>
-          <details name="method">
+          <details name="method" data-note="set">
+            <summary><small>03</small><h3>先让镜头替产品说话</h3><svg class="icon"><use href="#plus"/></svg></summary>
+            <p>给苏泊尔拍吸尘器，最有说服力的动作是把地刷翻过来。先拍旧滚刷上缠满的毛。用新机器吸完整屋，再把滚刷翻到同一个角度，让观众自己看。</p>
+            <button class="text-link" data-work="3" data-frame="9">看这组对比镜头 <svg class="icon"><use href="#out"/></svg></button>
+          </details>
+          <details name="method" data-note="library">
             <summary><small>04</small><h3>给下一条片子留好素材</h3><svg class="icon"><use href="#plus"/></svg></summary>
             <p>做完一条片子，我把字体、音效、配乐和封面参考归进 Eagle。170 多份素材按风格和用途整理，做下一条片子时，按色系找封面，看波形挑音效。</p>
             <button class="text-link" data-proof="library">打开素材库截图 <svg class="icon"><use href="#out"/></svg></button>
@@ -222,18 +223,26 @@
       </div>
     </section>
     <section class="wrap pad" id="lab" aria-labelledby="lab-title">
-      <div class="heading"><h2 id="lab-title">个人实验</h2><span class="folio">04 &nbsp;/&nbsp; SIDE PROJECTS</span></div>
+      <div class="heading"><h2 id="lab-title">自制工具</h2><span class="folio">04 &nbsp;/&nbsp; SIDE PROJECTS</span></div>
       <div class="lab-grid">
-        <a class="experiment" href="https://github.com/Larry2075/Violet" target="_blank" rel="noopener noreferrer">
-          <div class="demo violet"><img data-src="assets/images/violet.avif" loading="lazy" decoding="async" width="1050" height="589" alt="Violet 工作台，支持导入音视频、粘贴链接和录音"></div>
-          <div class="demo-title"><h3>Violet</h3><span>查看 GitHub <svg class="icon"><use href="#out"/></svg></span></div>
-          <p>基于开源项目 Lulu 改造的 Mac 创作工具。整理视频、提取文案、克隆配音，也能让 AI 调用。</p>
-        </a>
-        <a class="experiment" href="https://larry2075.github.io/chongqing-night-city/" target="_blank" rel="noopener noreferrer">
-          <div class="demo"><img data-src="assets/images/chongqing.avif" loading="lazy" decoding="async" width="1160" height="696" alt="虚拟重庆，摩托车驶过雨夜亮灯的红桥"></div>
-          <div class="demo-title"><h3>重庆雨夜</h3><span>在线体验 <svg class="icon"><use href="#out"/></svg></span></div>
-          <p>把重庆的山地、江面和桥梁做进一个能骑车穿行的三维场景，在浏览器里逛一段山城夜路。</p>
-        </a>
+        <article class="experiment">
+          <a class="demo" href="assets/films/violet.mp4" data-film="Violet" aria-haspopup="dialog" aria-label="播放 Violet 介绍，20 秒">
+            <img data-src="assets/images/violet-film.avif" loading="lazy" decoding="async" width="1104" height="622" alt="一封盖着黄铜印章的信，写着 Violet">
+            <span class="preview-bar"><span class="preview-play"><svg class="icon"><use href="#play"/></svg></span>播放介绍<time datetime="PT20S">00:20</time></span>
+          </a>
+          <div class="demo-title"><h3>Violet</h3><a class="visit" href="https://github.com/Larry2075/Violet" target="_blank" rel="noopener noreferrer">查看 GitHub <svg class="icon"><use href="#out"/></svg></a></div>
+          <p>我把开源项目 Lulu 改成了自己的 Mac 工作台。贴入链接就能提取逐字稿、对比作品数据，还能用自己的音色配音，或让 AI 调用这些功能。</p>
+          <p hidden id="violet-desc">短片以「大岚的家」为例，演示从链接提取口播、对照三条作品的数据、导入参考录音为新稿配音，以及让 AI 调用转录功能。</p>
+        </article>
+        <article class="experiment">
+          <a class="demo" href="assets/films/chongqing.mp4" data-film="重庆街头" aria-haspopup="dialog" aria-label="播放重庆街头实机介绍，20 秒">
+            <img data-src="assets/images/chongqing-film.avif" loading="lazy" decoding="async" width="1104" height="622" alt="游戏实机画面，摩托车沿着雨夜的嘉滨路驶向洪崖洞">
+            <span class="preview-bar"><span class="preview-play"><svg class="icon"><use href="#play"/></svg></span>播放介绍<time datetime="PT20S">00:20</time></span>
+          </a>
+          <div class="demo-title"><h3>重庆街头</h3><a class="visit" href="https://larry2075.github.io/chongqing-night-city/" target="_blank" rel="noopener noreferrer">在线体验 <svg class="icon"><use href="#out"/></svg></a></div>
+          <p>我把重庆的高低落差做进了浏览器。同一座千厮门大桥，上层能开车，下层能开六号线列车。到了洪崖洞，还能下车逛逛。</p>
+          <p hidden id="chongqing-desc">实机短片从江面俯瞰千厮门大桥，切换桥面汽车和桥下六号线驾驶视角。到洪崖洞四楼吃酸辣粉，九楼看灯亮起，再沿嘉滨路骑车穿过雨夜。</p>
+        </article>
       </div>
     </section>
   </main>
@@ -286,6 +295,17 @@
         <span id="proof-description" aria-live="polite"></span>
         <button class="circle" id="proof-next" aria-label="下一张资料"><svg class="icon"><use href="#right"/></svg></button>
       </div>
+    </div>
+  </dialog>
+  <dialog id="cinema" aria-labelledby="film-title">
+    <div class="film-screen">
+      <div class="film-head">
+        <h2 id="film-title"></h2>
+        <a class="visit" id="film-visit" target="_blank" rel="noopener noreferrer"></a>
+        <button class="circle close" aria-label="关闭介绍片" data-dismiss autofocus><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <div id="film-stage"></div>
+      <p id="film-error" role="status" hidden>暂时无法播放，<a id="film-file" target="_blank" rel="noopener">打开视频文件 ↗</a></p>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

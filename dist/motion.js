@@ -197,36 +197,36 @@
   // Each note uses the same local files as its full-size evidence viewer.
   const desk = $('workspace');
   const setButton = desk.querySelector('button');
-  const contactPhotos = [...setButton.querySelectorAll('img')];
-  const preview = document.createElement('img');
-  preview.alt = '';
-  preview.hidden = true;
-  preview.className = 'note-preview';
-  setButton.append(preview);
-  const topics = [
-    ['set','大岚的家 · 实景拍摄','ON SET'],
-    ['research','选题库 · 按创作时间整理','RESEARCH'],
-    ['scripts','全屋去家务化 · 分镜脚本','STORYBOARD'],
-    ['library','Eagle · 封面参考','ASSETS']
-  ];
+  const preview = setButton.querySelector('.note-preview');
+  const contactPhotos = [...setButton.querySelectorAll('img:not(.note-preview)')];
+  const topics = {
+    research: ['选题库 · 按创作时间整理','RESEARCH'],
+    scripts: ['全屋去家务化 · 分镜脚本','STORYBOARD'],
+    set: ['大岚的家 · 实景拍摄','ON SET'],
+    library: ['Eagle · 封面参考','ASSETS']
+  };
   const notes = all('#notes details');
   function syncNote() {
-    const active = notes.findIndex(note => note.open);
-    const [type,title,label] = topics[Math.max(0,active)];
-    const usePreview = active > 0;
+    const type = (notes.find(note => note.open) || notes[0]).dataset.note;
     if (type === setButton.dataset.proof) return;
+    const [title,label] = topics[type];
     setButton.dataset.proof = type;
     setButton.setAttribute('aria-label','放大查看'+title);
     desk.querySelector('.cap span').textContent = title;
     desk.querySelector('.cap span+span').textContent = label+'  /  2026';
-    for (const img of contactPhotos) img.hidden = usePreview;
-    preview.hidden = !usePreview;
-    if (usePreview) {
+    for (const img of contactPhotos) {
+      img.hidden = type !== 'set';
+      if (!img.hidden) bringIn(img);
+    }
+    preview.hidden = type === 'set';
+    if (!preview.hidden) {
+      preview.removeAttribute('data-src');
       preview.src = 'assets/proofs/'+archive[type][0][0]+'.avif';
       preview.alt = title;
     } else preview.removeAttribute('src');
   }
   notes.forEach(note => note.addEventListener('toggle',syncNote));
+  syncNote();
 
   let collection, slide;
   const table = $('proof-area'), image = $('proof-img');
@@ -264,8 +264,56 @@
   $('proof-next').onclick = () => moveProof(1);
   swipe(table,moveProof,() => !table.classList.contains('large'));
   proof.addEventListener('close', () => { image.removeAttribute('src'); zoom(false) });
+  // A single user-initiated playback. No media element or video requests on page load.
+  const cinema = $('cinema'), stage = $('film-stage');
+  function releaseFilm() {
+    const player = stage.querySelector('video');
+    if (!player) return;
+    player.onerror = null;
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    player.remove();
+  }
+  all('[data-film]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!cinema.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      releaseFilm();
+      const card = link.closest('article'), project = card.querySelector('.visit');
+      const visit = $('film-visit');
+      visit.href = project.href;
+      visit.replaceChildren(...Array.from(project.childNodes, n => n.cloneNode(true)));
+      $('film-title').textContent = link.dataset.film;
+      $('film-file').href = link.href;
+      $('film-error').hidden = true;
+      const player = document.createElement('video');
+      const cover = link.querySelector('img');
+      player.poster = cover.currentSrc || cover.getAttribute('src') || cover.dataset.src;
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = 'none';
+      player.setAttribute('aria-label',link.dataset.film+'介绍片');
+      player.setAttribute('aria-describedby',card.querySelector('p[hidden]').id);
+      player.onerror = () => { $('film-error').hidden = false };
+      stage.append(player);
+      cinema.showModal();
+      player.src = link.href;
+      // Keep native controls available when the system declines immediate playback.
+      player.play().catch(() => {});
+    });
+  });
+  cinema.addEventListener('close', () => { if (!cinema.open) releaseFilm() });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stage.querySelector('video')?.pause();
+  });
+  addEventListener('pagehide', () => {
+    if (cinema.open) cinema.close();
+    releaseFilm();
+  });
+
   all('[data-dismiss]').forEach(button => { button.onclick = () => button.closest('dialog').close() });
-  for (const dialog of [story,proof]) {
+  for (const dialog of [story,proof,cinema]) {
     dialog.addEventListener('click', e => {
       if (e.target === dialog) dialog.close();
     });
