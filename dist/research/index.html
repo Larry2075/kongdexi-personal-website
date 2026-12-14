@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家装账号研究 · 孔德曦</title>
+<link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --card: #FFFFFF;
+    --ink: #1E1D1B;
+    --muted: #6C6860;
+    --line: #E8E3D9;
+    --soft: #F3EFE7;
+    --taozi: #C86A3B;
+    --taozi-bg: #FDF3EE;
+    --yuyuan: #4E7A65;
+    --yuyuan-bg: #EEF6F1;
+    --laowang: #3B678E;
+    --laowang-bg: #EEF4FA;
+    --kele: #7A517D;
+    --kele-bg: #F6EFF7;
+    --dalan: #B5493A;
+    --dalan-bg: #FDF0EE;
+    --gold: #C49A3D;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(30, 29, 27, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header / Hero */
+  .hero {
+    background: linear-gradient(135deg, #FFFDF9 0%, #F4EFE4 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 40px 0 32px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--dalan-bg); color: var(--dalan);
+    border: 1px solid rgba(181,73,58,.2);
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: .5px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 30px; font-weight: 800; letter-spacing: -.4px;
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    color: var(--muted); font-size: 15px; max-width: 860px;
+  }
+  .meta-pills {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+  }
+  .meta-pill {
+    background: #fff; border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 10px; font-size: 12px; color: var(--muted);
+  }
+  .meta-pill strong { color: var(--ink); }
+
+  /* Sticky Nav */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; gap: 8px;
+    overflow-x: auto; padding: 12px 0;
+  }
+  .nav-link {
+    white-space: nowrap; padding: 7px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    transition: all .18s ease; border: 1px solid transparent;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: var(--ink); color: #fff;
+  }
+
+  /* Section */
+  section { padding: 38px 0 12px; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+  }
+  .sec-num {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    color: var(--dalan); background: var(--dalan-bg);
+    padding: 3px 10px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 22px; font-weight: 800; }
+  .sec-desc { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .kpi-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  }
+  .kpi-card.dalan::before { background: var(--dalan); }
+  .kpi-card.taozi::before { background: var(--taozi); }
+  .kpi-card.yuyuan::before { background: var(--yuyuan); }
+  .kpi-card.laowang::before { background: var(--laowang); }
+  .kpi-card.kele::before { background: var(--kele); }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .kpi-name { font-size: 16px; font-weight: 800; }
+  .kpi-tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  }
+  .tag-dalan { background: var(--dalan-bg); color: var(--dalan); }
+  .tag-taozi { background: var(--taozi-bg); color: var(--taozi); }
+  .tag-yuyuan { background: var(--yuyuan-bg); color: var(--yuyuan); }
+  .tag-laowang { background: var(--laowang-bg); color: var(--laowang); }
+  .tag-kele { background: var(--kele-bg); color: var(--kele); }
+  .kpi-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; color: var(--muted); }
+  .kpi-stats div strong { display: block; font-size: 15px; color: var(--ink); font-weight: 700; }
+
+  /* Charts Row */
+  .charts-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .chart-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .chart-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+  /* Hidden Radio Inputs for 100% Pure CSS Interactivity (Works in Feishu Sandbox) */
+  .sr-radio { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    align-items: center;
+  }
+  .filter-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+  .f-btn {
+    display: inline-block; user-select: none;
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+  }
+  .f-btn:hover { border-color: var(--ink); color: var(--ink); }
+  #f-all:checked ~ .filter-bar label[for="f-all"],
+  #f-taozi:checked ~ .filter-bar label[for="f-taozi"],
+  #f-yuyuan:checked ~ .filter-bar label[for="f-yuyuan"],
+  #f-laowang:checked ~ .filter-bar label[for="f-laowang"],
+  #f-kele:checked ~ .filter-bar label[for="f-kele"] {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+  #f-taozi:checked ~ .cards-2col .speech-card:not([data-acc="桃子的家"]),
+  #f-yuyuan:checked ~ .cards-2col .speech-card:not([data-acc="一只芋圆仔"]),
+  #f-laowang:checked ~ .cards-2col .speech-card:not([data-acc="老王小刘的家"]),
+  #f-kele:checked ~ .cards-2col .speech-card:not([data-acc="丁可乐🏠"]) {
+    display: none;
+  }
+
+  /* Speech / Product Cards */
+  .cards-2col {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  @media (max-width: 860px) { .cards-2col { grid-template-columns: 1fr; } }
+  .speech-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .sc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .sc-product { font-size: 16px; font-weight: 800; }
+  .sc-cat {
+    font-size: 11px; background: var(--soft); color: var(--muted);
+    padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+  }
+  .sc-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .quote-box {
+    background: #FDFBF7; border-left: 3px solid var(--gold);
+    padding: 12px 14px; border-radius: 0 10px 10px 0;
+    font-size: 13.5px; color: #2D2B27; line-height: 1.75;
+  }
+  .quote-box .q-label {
+    display: block; font-size: 11px; font-weight: 700; color: #9A7422;
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .formula-box {
+    background: var(--soft); padding: 10px 12px; border-radius: 10px;
+    font-size: 12.5px; color: #3D3A34;
+  }
+  .formula-box strong { color: var(--ink); }
+  .vid-link {
+    font-size: 12px; font-weight: 600; color: var(--laowang);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .vid-link:hover { text-decoration: underline; }
+
+  /* Audience Cards */
+  .audience-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  @media (max-width: 860px) { .audience-grid { grid-template-columns: 1fr; } }
+  .aud-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .aud-card.full { grid-column: 1 / -1; }
+  .aud-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .aud-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip {
+    background: var(--soft); color: var(--ink); font-size: 12px;
+    padding: 4px 10px; border-radius: 8px; font-weight: 600;
+  }
+  .cmt-list { display: flex; flex-direction: column; gap: 8px; }
+  .cmt-item {
+    background: #F9F7F2; border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 12px; font-size: 13px;
+  }
+  .cmt-text { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .cmt-meta { font-size: 11.5px; color: var(--muted); }
+  .aud-tip {
+    margin-top: 10px; font-size: 12.5px; color: var(--dalan);
+    background: var(--dalan-bg); padding: 8px 12px; border-radius: 8px;
+  }
+
+  /* Matrix Table & Formats */
+  .table-wrap {
+    overflow-x: auto; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
+  th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; font-size: 12.5px; color: var(--ink); }
+  tr:last-child td { border-bottom: none; }
+  .format-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  @media (max-width: 960px) { .format-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .format-grid { grid-template-columns: 1fr; } }
+  .fmt-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  }
+  .fmt-card h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 6px; }
+  .fmt-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .fmt-who { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+
+  /* Strategy Tabs */
+  .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    display: inline-block; user-select: none;
+    padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line);
+    background: #fff; font-size: 13px; font-weight: 700; color: var(--muted);
+    cursor: pointer; transition: all .15s;
+  }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .tab-panel { display: none; }
+  #t-taozi:checked ~ .tabs-bar label[for="t-taozi"],
+  #t-yuyuan:checked ~ .tabs-bar label[for="t-yuyuan"],
+  #t-laowang:checked ~ .tabs-bar label[for="t-laowang"],
+  #t-kele:checked ~ .tabs-bar label[for="t-kele"],
+  #t-cross:checked ~ .tabs-bar label[for="t-cross"] {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+  #t-taozi:checked ~ #tab-taozi,
+  #t-yuyuan:checked ~ #tab-yuyuan,
+  #t-laowang:checked ~ #tab-laowang,
+  #t-kele:checked ~ #tab-kele,
+  #t-cross:checked ~ #tab-cross {
+    display: block;
+  }
+  .strat-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 820px) { .strat-grid { grid-template-columns: 1fr; } }
+  .strat-box {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  }
+  .strat-box.wide { grid-column: 1 / -1; }
+  .strat-box h4 {
+    font-size: 14px; font-weight: 800; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .strat-box ul { padding-left: 18px; font-size: 13px; color: #33312C; }
+  .strat-box li { margin-bottom: 6px; }
+  .opening-quote {
+    background: #F9F7F2; border: 1px dashed #D7CFC0;
+    padding: 9px 12px; border-radius: 8px; font-size: 12.5px;
+    margin-bottom: 8px; color: var(--ink);
+  }
+  .opening-quote span { font-size: 11px; font-weight: 700; color: var(--dalan); display: block; margin-bottom: 2px; }
+
+  /* Action Playbook */
+  .action-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    margin-bottom: 48px;
+  }
+  @media (max-width: 820px) { .action-grid { grid-template-columns: 1fr; } }
+  .act-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .act-num {
+    display: inline-block; width: 26px; height: 26px; line-height: 26px;
+    text-align: center; border-radius: 8px; background: var(--dalan); color: #fff;
+    font-size: 13px; font-weight: 800; margin-right: 8px;
+  }
+  .act-card h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 8px; }
+  .act-card p { font-size: 13px; color: #3A3731; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 24px 0 40px;
+    font-size: 12px; color: var(--muted); text-align: center;
+  }
+  :root {--bg:#f8f7f3;--ink:#181816;--muted:#615e57;--radius:6px}
+  .hero {background:var(--bg)}
+  .hero h1 {font-weight:600;letter-spacing:-.045em;font-size:clamp(29px,4.4vw,55px)}
+  .hero-badge {font-size:13px;background:transparent;color:#be3211;border:0;padding:0}
+  .go-back {display:inline-block;font-size:14px;margin-right:22px;padding-block:12px}
+  .meta-pill {border-radius:4px}
+  section {scroll-margin-top:62px}
+  .sticky-nav {background:var(--bg);backdrop-filter:none}
+  .nav-inner {padding:10px 24px}
+  .nav-link[aria-current] {background:var(--ink);color:white}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="go-back" href="../index.html#process">← 返回作品集</a> <div class="hero-badge">大岚的家 · 竞品研究</div>
+    <h1>四个家装账号，四种讲法</h1>
+    <p class="hero-sub">
+      我选了点赞榜单里的四个家装账号，逐条看它们卖什么、怎么讲、谁在评论，再对照「大岚的家」的选题，找出适合实拍的做法。
+    </p>
+    <div class="meta-pills">
+      <div class="meta-pill">数据口径：<strong>2026-12-09 抖音创作者指数 &amp; 抖音公开主页实采</strong></div>
+      <div class="meta-pill">作品样本池：<strong>4 账号合计 221 条公开视频</strong></div>
+      <div class="meta-pill">实听逐字稿：<strong>21 条（含 8 条核心商单 + 13 条爆款干货）</strong></div>
+      <div class="meta-pill">基准对照：<strong>大岚的家（粉丝 18.6w · 近30天日均赞 10,835.3）</strong></div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-link" href="#overview">总览与数据对比</a>
+    <a class="nav-link" href="#sec1">① 主流产品与销售话术</a>
+    <a class="nav-link" href="#sec2">② 受众话题与真实评论</a>
+    <a class="nav-link" href="#sec3">③ 呈现形式与IP关系</a>
+    <a class="nav-link" href="#sec4">④ 内容五维策略</a>
+    <a class="nav-link" href="#sec5">⑤ 大岚的家借力打法</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">OVERVIEW</span>
+        <h2 class="sec-title">核心账号大盘与基准对照</h2>
+        <p class="sec-desc">粉丝体量相近（18.6w–29.1w），但商业密度与互动烈度分化极明显：商单越克制的账号（一只芋圆仔 12.7%），近 30 天自然流量爆发力越强。</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card dalan">
+        <div class="kpi-top"><span class="kpi-name">大岚的家</span><span class="kpi-tag tag-dalan">本号基准</span></div>
+        <div class="kpi-stats">
+          <div>粉丝量<strong>185,862</strong></div>
+          <div>总作品数<strong>119</strong></div>
+          <div>30日均赞<strong>10,835.3</strong></div>
+          <div>30日均分享<strong>7,525.6</strong></div>
+        </div>
+      </div>
+      <div class="kpi-card taozi">
+        <div class="kpi-top"><span class="kpi-name">桃子的家</span><span class="kpi-tag tag-taozi">TOP 1 爆款</span></div>
+        <div class="kpi-stats">
+          <div>粉丝量<strong>236,300</strong></div>
+          <div>总作品数<strong>62</strong></div>
+          <div>30日均赞<strong>4,247.1</strong></div>
+          <div>商单占比<strong>27.8%</strong></div>
+        </div>
+      </div>
+      <div class="kpi-card yuyuan">
+        <div class="kpi-top"><span class="kpi-name">一只芋圆仔</span><span class="kpi-tag tag-yuyuan">TOP 2 爆款</span></div>
+        <div class="kpi-stats">
+          <div>粉丝量<strong>269,854</strong></div>
+          <div>总作品数<strong>251</strong></div>
+          <div>30日均赞<strong>17,074.4</strong></div>
+          <div>商单占比<strong>12.7%</strong></div>
+        </div>
+      </div>
+      <div class="kpi-card laowang">
+        <div class="kpi-top"><span class="kpi-name">老王小刘的家</span><span class="kpi-tag tag-laowang">TOP 3 爆款</span></div>
+        <div class="kpi-stats">
+          <div>粉丝量<strong>290,988</strong></div>
+          <div>总作品数<strong>186</strong></div>
+          <div>30日均赞<strong>2,285.0</strong></div>
+          <div>商单占比<strong>49.1%</strong></div>
+        </div>
+      </div>
+      <div class="kpi-card kele">
+        <div class="kpi-top"><span class="kpi-name">丁可乐🏠</span><span class="kpi-tag tag-kele">TOP 4 爆款</span></div>
+        <div class="kpi-stats">
+          <div>粉丝量<strong>229,861</strong></div>
+          <div>总作品数<strong>174</strong></div>
+          <div>30日均赞<strong>750.2</strong></div>
+          <div>商单占比<strong>32.7%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">近 30 天日均点赞 vs 日均分享对比</div>
+        <div class="chart-sub">来源：抖音创作者指数（近 30 天日均值）｜大岚的家已跑进第一梯队</div>
+        <svg viewBox="0 0 520 230" width="100%" aria-label="近30天日均点赞与分享对比">
+          <g font-size="11" fill="#6C6860">
+            <text x="10" y="34">一只芋圆仔</text>
+            <text x="10" y="76">大岚的家 ★</text>
+            <text x="10" y="118">桃子的家</text>
+            <text x="10" y="160">老王小刘的家</text>
+            <text x="10" y="202">丁可乐🏠</text>
+          </g>
+          <!-- max = 18000 -> width 310 -->
+          <!-- 一只芋圆仔: 17074.4 / 12785.2 -->
+          <rect x="115" y="18" width="294" height="12" rx="4" fill="#4E7A65"/>
+          <rect x="115" y="32" width="220" height="10" rx="4" fill="#9BC0AD"/>
+          <text x="415" y="28" font-size="11" font-weight="700" fill="#1E1D1B">17,074 / 12,785</text>
+
+          <!-- 大岚的家: 10835.3 / 7525.6 -->
+          <rect x="115" y="60" width="187" height="12" rx="4" fill="#B5493A"/>
+          <rect x="115" y="74" width="130" height="10" rx="4" fill="#E39B91"/>
+          <text x="308" y="70" font-size="11" font-weight="700" fill="#B5493A">10,835 / 7,526</text>
+
+          <!-- 桃子的家: 4247.1 / 2631.4 -->
+          <rect x="115" y="102" width="73" height="12" rx="4" fill="#C86A3B"/>
+          <rect x="115" y="116" width="45" height="10" rx="4" fill="#E8A988"/>
+          <text x="195" y="112" font-size="11" font-weight="700" fill="#1E1D1B">4,247 / 2,631</text>
+
+          <!-- 老王小刘: 2285.0 / 268.7 -->
+          <rect x="115" y="144" width="39" height="12" rx="4" fill="#3B678E"/>
+          <rect x="115" y="158" width="5" height="10" rx="4" fill="#96B8D6"/>
+          <text x="160" y="154" font-size="11" font-weight="700" fill="#1E1D1B">2,285 / 269</text>
+
+          <!-- 丁可乐: 750.2 / 358.1 -->
+          <rect x="115" y="186" width="13" height="12" rx="4" fill="#7A517D"/>
+          <rect x="115" y="200" width="7" height="10" rx="4" fill="#BE9FC1"/>
+          <text x="136" y="196" font-size="11" font-weight="700" fill="#1E1D1B">750 / 358</text>
+
+          <g font-size="10.5" fill="#6C6860">
+            <rect x="115" y="218" width="10" height="8" rx="2" fill="#4E7A65"/>
+            <text x="129" y="226">深色条 = 近30天日均点赞</text>
+            <rect x="270" y="218" width="10" height="8" rx="2" fill="#9BC0AD"/>
+            <text x="284" y="226">浅色条 = 近30天日均分享</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">样本视频时长分布 &amp; 品牌商单浓度</div>
+        <div class="chart-sub">来源：4 账号各最新 54–57 条公开视频（共 221 条）</div>
+        <svg viewBox="0 0 520 230" width="100%" aria-label="视频时长分布与品牌商单浓度">
+          <g font-size="11" fill="#6C6860">
+            <text x="10" y="34">桃子的家 (54)</text>
+            <text x="10" y="80">一只芋圆仔 (55)</text>
+            <text x="10" y="126">老王小刘 (57)</text>
+            <text x="10" y="172">丁可乐🏠 (55)</text>
+          </g>
+          <!-- width 250 = 100% -->
+          <!-- 桃子的家: <60: 2 (3.7%), 60-120: 28 (51.9%), 120-180: 18 (33.3%), >180: 6 (11.1%) | 均134.1s | 商单27.8% -->
+          <rect x="110" y="20" width="9" height="18" fill="#E9B872"/>
+          <rect x="119" y="20" width="130" height="18" fill="#689F81"/>
+          <rect x="249" y="20" width="83" height="18" fill="#4E6E8E"/>
+          <rect x="332" y="20" width="28" height="18" fill="#8B5E83"/>
+          <text x="368" y="33" font-size="11" fill="#1E1D1B">均134s · 商单<tspan font-weight="700">27.8%</tspan></text>
+
+          <!-- 一只芋圆仔: <60: 11 (20%), 60-120: 33 (60%), 120-180: 10 (18.2%), >180: 1 (1.8%) | 均86.7s | 商单12.7% -->
+          <rect x="110" y="66" width="50" height="18" fill="#E9B872"/>
+          <rect x="160" y="66" width="150" height="18" fill="#689F81"/>
+          <rect x="310" y="66" width="45" height="18" fill="#4E6E8E"/>
+          <rect x="355" y="66" width="5" height="18" fill="#8B5E83"/>
+          <text x="368" y="79" font-size="11" fill="#4E7A65">均87s · 商单<tspan font-weight="700">12.7%</tspan></text>
+
+          <!-- 老王小刘: <60: 0, 60-120: 37 (64.9%), 120-180: 17 (29.8%), >180: 3 (5.3%) | 均116.1s | 商单49.1% -->
+          <rect x="110" y="112" width="162" height="18" fill="#689F81"/>
+          <rect x="272" y="112" width="75" height="18" fill="#4E6E8E"/>
+          <rect x="347" y="112" width="13" height="18" fill="#8B5E83"/>
+          <text x="368" y="125" font-size="11" fill="#3B678E">均116s · 商单<tspan font-weight="700">49.1%</tspan></text>
+
+          <!-- 丁可乐: <60: 2 (3.6%), 60-120: 35 (63.6%), 120-180: 17 (30.9%), >180: 1 (1.8%) | 均116.3s | 商单32.7% -->
+          <rect x="110" y="158" width="9" height="18" fill="#E9B872"/>
+          <rect x="119" y="158" width="159" height="18" fill="#689F81"/>
+          <rect x="278" y="158" width="77" height="18" fill="#4E6E8E"/>
+          <rect x="355" y="158" width="5" height="18" fill="#8B5E83"/>
+          <text x="368" y="171" font-size="11" fill="#7A517D">均116s · 商单<tspan font-weight="700">32.7%</tspan></text>
+
+          <g font-size="10.5" fill="#6C6860">
+            <rect x="110" y="206" width="10" height="8" fill="#E9B872"/><text x="124" y="214">&lt;60s 短爆款</text>
+            <rect x="202" y="206" width="10" height="8" fill="#689F81"/><text x="216" y="214">60–120s 主力</text>
+            <rect x="302" y="206" width="10" height="8" fill="#4E6E8E"/><text x="316" y="214">120–180s</text>
+            <rect x="382" y="206" width="10" height="8" fill="#8B5E83"/><text x="396" y="214">&gt;180s 长视频</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section id="sec1">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">MODULE ①</span>
+        <h2 class="sec-title">本行业主流产品及其销售话术（同行原话实录）</h2>
+        <p class="sec-desc">全部摘自 8 条商单视频真实音轨转写。核心共性：<strong>绝不第 1 秒硬广</strong>，前 40%–60% 讲干货/痛点/自住设计，再顺滑切入“痛点救星”。</p>
+      </div>
+    </div>
+
+    <input class="sr-radio" type="radio" name="acc-filter" id="f-all" checked>
+    <input class="sr-radio" type="radio" name="acc-filter" id="f-taozi">
+    <input class="sr-radio" type="radio" name="acc-filter" id="f-yuyuan">
+    <input class="sr-radio" type="radio" name="acc-filter" id="f-laowang">
+    <input class="sr-radio" type="radio" name="acc-filter" id="f-kele">
+    <div class="filter-bar">
+      <span class="filter-label">按账号筛选：</span>
+      <label class="f-btn" for="f-all">全部账号 (8)</label>
+      <label class="f-btn" for="f-taozi">桃子的家 (2)</label>
+      <label class="f-btn" for="f-yuyuan">一只芋圆仔 (2)</label>
+      <label class="f-btn" for="f-laowang">老王小刘的家 (2)</label>
+      <label class="f-btn" for="f-kele">丁可乐🏠 (2)</label>
+    </div>
+
+    <div class="cards-2col" id="speechCards">
+      <!-- 1. 桃子的家 HCK -->
+      <article class="speech-card" data-acc="桃子的家">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">HCK 哈士奇小香风 Retro 2.0 复古冰箱（241L）</div>
+            <div class="sc-meta"><span class="kpi-tag tag-taozi">桃子的家</span><span>点赞 9,572 · 时长 128s</span></div>
+          </div>
+          <span class="sc-cat">客厅第二台冰箱</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “为了拿饮料、吃雪糕不用厨房客厅来回跑，我直接在电视旁新添了一台 HCK 哈士奇……<strong>一体成型的圆弧造型是家电设计里很少见的</strong>，圆弧跟墙面、柜体的直线搭在一起，空间看着就没那么生硬，<strong>没有拼接的缝隙来积灰积尘，后面打理也省事</strong>。比起像那种动不动就断电除冰的磨人冰箱，我们懒人是真受不了。这台是全域风冷……运行噪音仅有 35 分贝，完全不影响看电视或者休息。”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>前 45 秒先晒自家 0.7㎡ 变形鞋柜 + 1 变 3 餐边柜 → 切“看电视不想起身去厨房”的懒人动线 → 设计师身份背书“一体成型圆弧不积灰 + 35dB 静音”。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7699403636119489801" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+
+      <!-- 2. 桃子的家 东芝智能马桶 -->
+      <article class="speech-card" data-acc="桃子的家">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">东芝智能马桶 小海豚 306</div>
+            <div class="sc-meta"><span class="kpi-tag tag-taozi">桃子的家</span><span>点赞 6,063 · 时长 106s</span></div>
+          </div>
+          <span class="sc-cat">智能卫浴</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “<strong>现在买马桶，不是说要多智能，但一定要防止买到智障。</strong>就像我客卫现在这台，感应总是失灵，人在上面坐着盖子还总往下砸……第一个就是座圈，不要选单点感应的，客卫家里人、朋友都会用，坐不准就容易误判乱冲水，多不好意思呀。第二个就是泡沫盾，<strong>以前朋友来家里上完厕所，没半个小时都散不了味，大家也尴尬</strong>，现在 25 毫米泡沫一挡，一瞬间啥味没有……<strong>不是看它功能表有多长，而是看它能不能把最基础的体验先做好。</strong>”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>反讽金句开场（智能 vs 智障）→ 社交尴尬场景（朋友如厕后散味难/误冲水）→ 用“减法选品逻辑”建立客观人设。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7696070127854374163" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+
+      <!-- 3. 一只芋圆仔 东芝白珍珠 -->
+      <article class="speech-card" data-acc="一只芋圆仔">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">东芝白珍珠 548 嵌入式冰箱（520L）</div>
+            <div class="sc-meta"><span class="kpi-tag tag-yuyuan">一只芋圆仔</span><span>点赞 4,567 · 时长 108s</span></div>
+          </div>
+          <span class="sc-cat">嵌入式冰箱</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “总有人说我家厨房有很多天才设计，其实这些都源自我的懒人初心：<strong>下厨动线能不能更短？家务能不能更少？收纳力能不能更强？</strong>……喜欢柜门一关，厨房还能长久保持极简风。所以最重要的大件厨电，就比如这台东芝白珍珠 548 冰箱，推进去一点突出都没有，完全治愈强迫症。<strong>深度 60 公分，占地不到 0.5 平，520 升超大容量</strong>……双系统双循环，怎么混搭都不会闻到异味……<strong>看我这放了一周的香菜还这么新鲜。</strong>”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>前半段连晒 0.3㎡ 双面柜、备菜拉篮、可拉出岛台（纯干货）→ 收尾用“极简无突出外观 + 1 周香菜实拍”完成嵌入式冰箱种草。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7688217304559095081" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+
+      <!-- 4. 一只芋圆仔 友望扫地僧 -->
+      <article class="speech-card" data-acc="一只芋圆仔">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">友望扫地僧吸尘器（无滚刷自清洁）</div>
+            <div class="sc-meta"><span class="kpi-tag tag-yuyuan">一只芋圆仔</span><span>点赞 878 · 时长 154s</span></div>
+          </div>
+          <span class="sc-cat">养宠清洁电器</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “（前半段先送 89cm 双开门杂物柜完整尺寸图纸）……我家肉眼看着挺干净的，但是<strong>拖鞋走一圈脚底板黑漆漆的</strong>，用吸尘器绿光一扫，150 度广角 16 倍放大直接现原形！以前最烦头发和猫毛缠绕滚刷，<strong>这台直接不做滚刷，借鉴扫帚仿生学，磁吸扁刷代替传统滚刷，再多毛毛也缠绕不了一点</strong>……偶尔用宠物刷头给我家猫咪梳毛，<strong>最久 90 天不用倒尘袋</strong>，懒人啥也不管。”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>“图纸白嫖钩子”拉完播 → 脚底板黑+绿光现原形视觉冲击 → 直击养猫人最烦的“滚刷缠毛+倒垃圾”。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7680092078562381071" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+
+      <!-- 5. 老王小刘 西屋冰箱 -->
+      <article class="speech-card" data-acc="老王小刘的家">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">西屋小钢炮 W518 真不锈钢冰箱（518L）</div>
+            <div class="sc-meta"><span class="kpi-tag tag-laowang">老王小刘的家</span><span>点赞 5,590 · 时长 121s</span></div>
+          </div>
+          <span class="sc-cat">性价比零嵌冰箱</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “市面上的不锈钢冰箱，高低都要好几万，<strong>但我媳妇扒到的这款西屋小钢炮 W518，万元内就能拿下</strong>，而且宽 833 毫米、深 600 毫米……要知道万元价位里，<strong>大多都是覆膜的假不锈钢，用个两年全是手印划痕</strong>。咱这款是 H430 真不锈钢……朋友来了都要问我是不是那个大几万的不锈钢冰箱。如果不想水果吃出肉味的，双系统配置一定要安排上。”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>锚定高价参照物（大几万）→ 给出平替价格（万元内）→ 揭秘行业潜规则（覆膜假不锈钢 vs H430 真不锈钢）→ 戳小户型面子与里子。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7710091524398440283" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+
+      <!-- 6. 老王小刘 老管家洁厕啫喱 -->
+      <article class="speech-card" data-acc="老王小刘的家">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">老管家不用刷洁厕啫喱</div>
+            <div class="sc-meta"><span class="kpi-tag tag-laowang">老王小刘的家</span><span>点赞 4,693 · 时长 95s</span></div>
+          </div>
+          <span class="sc-cat">快消日化</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “就拿刷马桶这件事来说，<strong>妥妥的居家酷刑，刷完腰酸背痛</strong>，忙活半天还只是个表面功夫……<strong>这别的家务都智能化了，凭啥刷马桶还要自己刷？</strong>普通洁厕剂吧，说白了就是<strong>以香盖臭，治标不治本</strong>。老管家这个可不一样，依靠次氯酸钠直接分解异味……追个剧的功夫，水一冲干干净净。”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>生活情绪共鸣（刷马桶=居家酷刑）→ 吐槽传统竞品痛点（以香盖臭）→ 极简使用承诺（一挤追剧一冲就完事）。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7704992355715918003" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+
+      <!-- 7. 丁可乐 格力空调 -->
+      <article class="speech-card" data-acc="丁可乐🏠">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">格力云佳 Pro 柜机（AI 动态节能空调）</div>
+            <div class="sc-meta"><span class="kpi-tag tag-kele">丁可乐🏠</span><span>点赞 11,985 · 时长 130s</span></div>
+          </div>
+          <span class="sc-cat">节能大家电</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “<strong>全民进入纯过日子时代！</strong>直接找本地工厂做了 50 平柜子总共花费不到三万……<strong>装修好不容易省下来的钱，不能白白花在电费上呀！咱纯过日子人，立马换了这台格力 AI 节能空调</strong>……所谓的纯过日子呢，就是<strong>不拼排面，只拼好住</strong>，把钱花在每天都用得上的地方。”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>“硬装省钱人设”先行（50㎡柜子不到 3 万）→ 顺理成章切“电费算细账”→ 价值观升华（纯过日子人，只拼好住）。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7701280209361827839" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+
+      <!-- 8. 丁可乐 352一体机 -->
+      <article class="speech-card" data-acc="丁可乐🏠">
+        <div class="sc-head">
+          <div>
+            <div class="sc-product">352 加湿净化一体机 H301（配空间胶囊）</div>
+            <div class="sc-meta"><span class="kpi-tag tag-kele">丁可乐🏠</span><span>点赞 3,610 · 时长 154s</span></div>
+          </div>
+          <span class="sc-cat">季节环境电器</span>
+        </div>
+        <div class="quote-box">
+          <span class="q-label">同行口播原话</span>
+          “<strong>我真觉得装修不按常规设计反而更好用了</strong>（60cm深餐边柜/800库/打通客厅）……但一到秋冬天，暖气一开不能开窗，鼻子痒、嗓子痛……<strong>单净化空气的机器我是看不上了，得是净化和加湿一加一大于二的</strong>。我家卧室门全开着，开机不到 10 分钟湿度就涨到 55% 以上……开放式厨房爆炒油烟还没出厨房就被嗖一下吸进去了。”
+        </div>
+        <div class="formula-box">
+          <strong>话术公式：</strong>反常规设计分享留人 → 季节体感痛点（暖气干燥+油烟乱飘）→ 数字可视化效果（10分钟55%湿度 / 655 CADR / 1.2亿等离子）。
+        </div>
+        <a class="vid-link" href="https://www.douyin.com/video/7704906165381969130" target="_blank" rel="noopener noreferrer">查看原视频 ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="sec2">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">MODULE ②</span>
+        <h2 class="sec-title">不同人群受众的兴趣话题（谁在看？摘一句真实评论）</h2>
+        <p class="sec-desc">以下评论全部于 2026-12-09 从抖音对应视频评论区实采，保留评论者昵称、IP属地、获赞数与真实态度（包含点赞认可与泼冷水质疑）。</p>
+      </div>
+    </div>
+
+    <div class="audience-grid">
+      <div class="aud-card">
+        <div class="aud-title"><span class="kpi-tag tag-yuyuan">人群 1</span> 低精力懒人上班族 &amp; 独居/极简居住党</div>
+        <p class="aud-sub">特征：下班累到不想收拾，极度痛恨琐碎“隐形家务”，但对过度复杂收纳也有“放进柜子就忘掉/积灰发霉”的顾虑。</p>
+        <div class="topic-chips">
+          <span class="chip">扫地机通铺动线</span><span class="chip">全挂式衣柜</span><span class="chip">告别隐形家务</span><span class="chip">无开放格不积灰</span>
+        </div>
+        <div class="cmt-list">
+          <div class="cmt-item">
+            <div class="cmt-text">“真的，装修围绕扫地机器人去装，入住幸福感满满，上班就让它开始收拾，下班到家全屋干干净净，柜子能打多少就打多少，越多越好，把所有东西都收纳进柜子简直不要太爽”</div>
+            <div class="cmt-meta">—— @CY冰_（广东 · 11赞）｜出自《桃子的家：懒人装修一定要重视去家务化设计》</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“这么多内置的平常看很简洁，打扫起来要命了，要是南方发霉更是要命了，只有北方并且没装吊顶的可以试试不容易发霉落灰”</div>
+            <div class="cmt-meta">—— @芭乐青提（安徽 · 106赞）｜出自《一只芋圆仔：还能这样？懒人彻底告别隐形家务》</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“给他们都留了家我发现我没家了[尬笑]”</div>
+            <div class="cmt-meta">—— @陈小四的马甲线（天津 · 15,083赞）｜出自《一只芋圆仔：还能这样？懒人彻底告别隐形家务》</div>
+          </div>
+        </div>
+        <div class="aud-tip">💡 给大岚的家：做收纳/去家务化选题时，<strong>主动自黑“防积灰/防遗忘/南方防潮”</strong>，评论区不仅不杠还会夸你实在。</div>
+      </div>
+
+      <div class="aud-card">
+        <div class="aud-title"><span class="kpi-tag tag-taozi">人群 2</span> 筹备装修的新房/婚房业主（求尺寸抄作业党）</div>
+        <p class="aud-sub">特征：正在跟设计师/木工对接，最怕被行业“默认尺寸”坑，愿意点赞收藏并求图纸、求详细尺寸直接抄。</p>
+        <div class="topic-chips">
+          <span class="chip">衣柜黄金尺寸</span><span class="chip">小厨房全尺寸图</span><span class="chip">全屋插座布局</span><span class="chip">避坑清单</span>
+        </div>
+        <div class="cmt-list">
+          <div class="cmt-item">
+            <div class="cmt-text">“我就喜欢这种细节控啊，为什么我遇不到好的设计公司给我设计”</div>
+            <div class="cmt-meta">—— @七七 ☃（宁夏 · 50赞）｜出自《一只芋圆仔：我家收纳力爆棚的极简风小厨房！》</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“实用[赞]准备定制了” / “长衣区已踩坑”</div>
+            <div class="cmt-meta">—— @莓烦恼🏠(软装ing)（广东 · 6赞）&amp; @小连的家🏠（河北）｜出自《老王小刘的家：衣柜黄金尺寸》</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“装修笔记收到了，谢谢桃子老师！[赞]”</div>
+            <div class="cmt-meta">—— @六六喜-（河北 · 11赞 · 29条回复）｜出自《桃子的家：127㎡懂事的家》</div>
+          </div>
+        </div>
+        <div class="aud-tip">💡 给大岚的家：视频里给真实毫米/厘米数，结尾保留“备注来意领尺寸/资料”私域钩子，转化极稳。</div>
+      </div>
+
+      <div class="aud-card">
+        <div class="aud-title"><span class="kpi-tag tag-kele">人群 3</span> 精打细算“纯过日子人” &amp; 预算敏感怀疑党</div>
+        <p class="aud-sub">特征：追求花小钱办大事，但对博主报出的“低价/省钱”高度警惕，习惯在评论区质疑成本真假。</p>
+        <div class="topic-chips">
+          <span class="chip">本地工厂定制省钱</span><span class="chip">几十块全屋智能</span><span class="chip">电费/耗材账</span><span class="chip">不留客房</span>
+        </div>
+        <div class="cmt-list">
+          <div class="cmt-item">
+            <div class="cmt-text">“3万，能确定是3万，不是30万？[捂脸]”</div>
+            <div class="cmt-meta">—— @春哥V1（广东 · 7赞）｜出自《丁可乐🏠：全民进入纯过日子时代！》</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“不到3w，太牛了”</div>
+            <div class="cmt-meta">—— @月亮是被我咬了一口才变的月牙（贵州 · 7赞）｜出自《丁可乐🏠：全民进入纯过日子时代！》</div>
+          </div>
+        </div>
+        <div class="aud-tip">💡 给大岚的家：讲低成本平替（如百元手搓床头柜、省钱定制）时，<strong>直接把购买渠道、材料单价、板材/五金明细摊开</strong>，把质疑变成交底信任。</div>
+      </div>
+
+      <div class="aud-card">
+        <div class="aud-title"><span class="kpi-tag tag-laowang">人群 4</span> 大件家电选购纠结党（防智商税与耐用派）</div>
+        <p class="aud-sub">特征：面对冰箱、直饮机、空调等高客单价产品，最关心“材质是不是真材实料”“会不会串味”“是不是智商税”。</p>
+        <div class="topic-chips">
+          <span class="chip">真假不锈钢/材质</span><span class="chip">冰箱双系统防串味</span><span class="chip">直饮机值不值</span><span class="chip">平嵌散热尺寸</span>
+        </div>
+        <div class="cmt-list">
+          <div class="cmt-item">
+            <div class="cmt-text">“这个9k是真不锈钢嘛，是什么材质啊？我之前看都是要大几万”</div>
+            <div class="cmt-meta">—— @婧婧（江苏 · 1赞）｜出自《老王小刘的家：西屋不锈钢冰箱》</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“买冰箱最怕串味，双系统用着应该安心些”</div>
+            <div class="cmt-meta">—— @destiny（天津）｜出自《老王小刘的家：西屋不锈钢冰箱》</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“直饮机是智商税么”</div>
+            <div class="cmt-meta">—— @•欧森（浙江 · 3赞）｜出自《丁可乐🏠：入住一年满意设计》</div>
+          </div>
+        </div>
+        <div class="aud-tip">💡 给大岚的家：这正是你<strong>家电团购</strong>的核心池——用实测对比直接回答“是不是智商税/材质真假/两年耗材账”。</div>
+      </div>
+
+      <div class="aud-card full">
+        <div class="aud-title"><span class="kpi-tag tag-taozi">人群 5</span> 已装完“后悔党” &amp; 反收纳习惯自嘲党</div>
+        <p class="aud-sub">特征：已经装完入住，刷到爆款后产生强烈“遗憾感”或自我吐槽（“放柜子里就找不着了”“家里总有一个人不随手放”），极易触发转发和 @配偶/好友。</p>
+        <div class="cmt-list" style="display:grid; grid-template-columns: repeat(3,1fr); gap:10px;">
+          <div class="cmt-item">
+            <div class="cmt-text">“装过的人都知道他说的都是对的[泣不成声]”</div>
+            <div class="cmt-meta">—— @小水的装修日记🏠（广东 · 3,846赞）｜桃子的家</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“速删，因为我已经装修好了，别让没装的学会”</div>
+            <div class="cmt-meta">—— @而非（江苏 · 7赞）｜一只芋圆仔</div>
+          </div>
+          <div class="cmt-item">
+            <div class="cmt-text">“东西放进柜子里我就会当没有了，看不见，也想不起来放哪里” / “但凡有一个人不是随用随放的习惯，就白搭”</div>
+            <div class="cmt-meta">—— @深深深几许（4赞）&amp; @喝不完的旺仔｜桃子的家</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="sec3">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">MODULE ③</span>
+        <h2 class="sec-title">主流视频的呈现形式、IP 人设与受众的“关系”</h2>
+        <p class="sec-desc">横向对比 4 大标杆账号与大岚的家，并归纳在 221 条样本中反复出现、经过验证的高转化呈现形式。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:13%">账号名称</th>
+            <th style="width:16%">核心人设角色</th>
+            <th style="width:20%">与受众的“关系”</th>
+            <th style="width:23%">反复出现的呈现形式</th>
+            <th style="width:14%">信任建立锚点</th>
+            <th style="width:14%">主要变现方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="kpi-tag tag-taozi">桃子的家</span></td>
+            <td>两只野生设计狮<br>（专业+较真J人）</td>
+            <td><strong>“懂你的专业设计搭子”</strong><br>先听懂你的偷懒习惯，再替你把动线算明白</td>
+            <td>① 朋友探家对话体 Room Tour<br>② 图纸+变形机关实拍<br>③ 线下展厅偷师实拍</td>
+            <td>专业设计出身 + 附图纸尺寸 + 实住半年以上反馈</td>
+            <td>星图商单（27.8%）+ 图纸引流 + 家电好物</td>
+          </tr>
+          <tr>
+            <td><span class="kpi-tag tag-yuyuan">一只芋圆仔</span></td>
+            <td>自装两套房的<br>低精力收纳狂人</td>
+            <td><strong>“先帮你试错的极简同路人”</strong><br>用两套自装经验换你一次抄作业不返工</td>
+            <td>① 48–56s 快闪BGM卡点收纳秀<br>② 第一次 vs 第二次装修对比<br>③ 尺寸图纸+双面柜拆解</td>
+            <td>自装两套房对照 + 真实毫米级尺寸 + 低商业克制感（12.7%）</td>
+            <td>低频高质感商单 + 橱窗/好物分享</td>
+          </tr>
+          <tr>
+            <td><span class="kpi-tag tag-laowang">老王小刘的家</span></td>
+            <td>211艺术生夫妻<br>（反骨媳妇+捧哏老公）</td>
+            <td><strong>“替你杀价踩雷的熟人两口子”</strong><br>老公吐槽/提问，反骨媳妇直接甩标准答案</td>
+            <td>① 夫妻快节奏一问一答接龙<br>② “媳妇整理X个黄金尺寸”口播<br>③ 中古风实景家电测评</td>
+            <td>夫妻强互动日常感 + 对比高低价行业内幕</td>
+            <td>高频品牌商单（49.1%，全品类家电/日化通吃）</td>
+          </tr>
+          <tr>
+            <td><span class="kpi-tag tag-kele">丁可乐🏠</span></td>
+            <td>套内105平花18w<br>自装老实人</td>
+            <td><strong>“精打细算过日子的过来人”</strong><br>不拼面子，专帮普通人算总价/电费/省心账</td>
+            <td>① 入住1年/2年真实复盘<br>② 全屋定制省钱算账+功能柜展示<br>③ 反常规设计+环境家电实验</td>
+            <td>105平/18w低预算背书 + 1–2年长期居住验证</td>
+            <td>高单价家电/定制商单（32.7%）</td>
+          </tr>
+          <tr style="background:#FDF7F5;">
+            <td><span class="kpi-tag tag-dalan">大岚的家 ★</span></td>
+            <td>懒人家装党 +<br>暴躁铲屎官（纯过日子人）</td>
+            <td><strong>“嘴替型实测搭子”</strong><br>敢骂华而不实的设计，专替懒人和养猫人排雷</td>
+            <td>① 人+猫/扫地机真实动线打架对比<br>② 百元平替“邪修”DIY<br>③ 极端可视化家电实测（大件/猫毛/除湿）</td>
+            <td>天津自住实拍 + 养猫+低成本实证 + 真实粉丝群团购</td>
+            <td>家电团购 + 私域资料引流 + 精选商单</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="format-grid">
+      <div class="fmt-card">
+        <h4>1. 朋友探家对话体（长留存）</h4>
+        <p>由好友当“嘴替”连连惊叹+提问，把枯燥硬装讲成互动剧情，完播与转发双高。</p>
+        <div class="fmt-who">代表：桃子的家（35.3w赞）</div>
+      </div>
+      <div class="fmt-card">
+        <h4>2. 强节拍短快闪收纳秀（破圈拉新）</h4>
+        <p>45–56s 全程快剪+排比配音或纯卡点 BGM，一个镜头塞一个收纳动作，零废话。</p>
+        <div class="fmt-who">代表：一只芋圆仔（34.8w / 14.7w赞）</div>
+      </div>
+      <div class="fmt-card">
+        <h4>3. “第1套踩坑 vs 第2套真香”对比</h4>
+        <p>用自己过去交的学费证明新方案对，受众无需说服就信。</p>
+        <div class="fmt-who">代表：一只芋圆仔、丁可乐🏠（入住1-2年复盘）</div>
+      </div>
+      <div class="fmt-card">
+        <h4>4. 夫妻一问一答 / 反骨人设口播</h4>
+        <p>“你说你在XX留插座？对呀！”或“我媳妇绝对是装修反骨仔”，节奏密、代入强。</p>
+        <div class="fmt-who">代表：老王小刘的家（20.1w / 7.8w赞）</div>
+      </div>
+      <div class="fmt-card">
+        <h4>5. 白嫖图纸/尺寸钩子 + 实拍拆柜</h4>
+        <p>标题承诺“尺寸全标出来了/图纸在最后”，评论区自然产生大量“求图纸”互动。</p>
+        <div class="fmt-who">代表：一只芋圆仔、桃子的家、老王小刘</div>
+      </div>
+      <div class="fmt-card">
+        <h4>6. 50% 干货外壳 + 50% 商单软植入</h4>
+        <p>前半段先教怎么打柜子/省钱，下半段由同一场景自然切入冰箱/空调/吸尘器解决痛点。</p>
+        <div class="fmt-who">代表：4 大标杆账号全部高频采用</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="sec4">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">MODULE ④</span>
+        <h2 class="sec-title">内容策略五维拆解：栏目 · 文案(开头) · 剪辑 · 选题 · 标题</h2>
+        <p class="sec-desc">点击下方标签切换查看各账号详细拆解，其中“文案（开头）”均摘录实听逐字稿前 3–5 秒原话。</p>
+      </div>
+    </div>
+
+    <input class="sr-radio" type="radio" name="strat-tab" id="t-taozi" checked>
+    <input class="sr-radio" type="radio" name="strat-tab" id="t-yuyuan">
+    <input class="sr-radio" type="radio" name="strat-tab" id="t-laowang">
+    <input class="sr-radio" type="radio" name="strat-tab" id="t-kele">
+    <input class="sr-radio" type="radio" name="strat-tab" id="t-cross">
+    <div class="tabs-bar">
+      <label class="tab-btn" for="t-taozi">桃子的家</label>
+      <label class="tab-btn" for="t-yuyuan">一只芋圆仔</label>
+      <label class="tab-btn" for="t-laowang">老王小刘的家</label>
+      <label class="tab-btn" for="t-kele">丁可乐🏠</label>
+      <label class="tab-btn" for="t-cross">横向规律总结</label>
+    </div>
+
+    <!-- Tab 1: 桃子的家 -->
+    <div class="tab-panel" id="tab-taozi">
+      <div class="strat-grid">
+        <div class="strat-box">
+          <h4>📂 栏目体系</h4>
+          <ul>
+            <li><strong>《朋友来我家》合集（核心爆款栏目）</strong>：邀同行/博主探访 127㎡ 婚房，3–7 分钟长视频跑高粉高藏。</li>
+            <li><strong>《家的图解百科 / 局部变形柜》</strong>：0.7㎡ 鞋柜、去家务化清单、全屋插座布局，主攻高转发抄作业。</li>
+            <li><strong>《逛店偷师 / 家电选品》</strong>：逛宜家厨房、客卫选智能马桶、客厅添复古冰箱，承接品牌合作。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🎬 剪辑与节奏</h4>
+          <ul>
+            <li><strong>4 个账号中最偏中长视频</strong>：样本 54 条均长 <strong>134.1s</strong>，120s+ 占比 44.4%。</li>
+            <li>开头常用<strong>高能金句混剪前置</strong>（《懂事的家》前 10 秒先放朋友 6 句惊呼，再切敲门打招呼）。</li>
+            <li>大篇幅配合<strong>CAD 平面动线图/变形动画箭头</strong>，把“动线顺不顺”直接可视化。</li>
+          </ul>
+        </div>
+        <div class="strat-box wide">
+          <h4>✍️ 文案（开头实录）</h4>
+          <div class="opening-quote"><span>【金句混剪钩子 · 35.3w赞】</span>“从这里到这这这这里。”“对，这一排都是你的衣服，没有他的。”“天哪，再也不用折衣服的感觉啊！”“哇！装得下100双鞋吗？”</div>
+          <div class="opening-quote"><span>【痛点爆发钩子 · 12.3w赞】</span>“够了！这样的厨房我终于忍不了了！做顿饭能长几千步？切菜架胳膊，洗碗低着腰……为了把这些问题一次性解决，我专门跑去宜家偷师。”</div>
+          <div class="opening-quote"><span>【观点反差钩子 · 6.5w赞 / 6k赞】</span>“好看只能让你爽前三个月，省心好打理才能舒服住 30 年。” / “现在买马桶，不是说要多智能，但一定要防止买到智障。”</div>
+        </div>
+        <div class="strat-box">
+          <h4>🎯 选题思路</h4>
+          <ul>
+            <li>从<strong>“人的生活习惯逆推空间”</strong>（吹头发不想举手、拿调料不想弯腰、汗脚臭鞋怎么透气）。</li>
+            <li>极擅长把常规大空间缩成<strong>“极致数字反差”</strong>（0.7㎡ 塞 100 双鞋、14cm 夹缝利用）。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🏷️ 标题公式</h4>
+          <ul>
+            <li><strong>他者评价法</strong>：《127㎡婚房，朋友问：怎么装出这么“懂事”的家？》</li>
+            <li><strong>夸张反差数字法</strong>：《笑死 我家 0.7m² 的鞋柜牛上天🔥塞下了我 100 双鞋》</li>
+            <li><strong>直接给立场法</strong>：《懒人装修一定要重视去家务化设计，掌握这几条就足够了》</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: 一只芋圆仔 -->
+    <div class="tab-panel" id="tab-yuyuan">
+      <div class="strat-grid">
+        <div class="strat-box">
+          <h4>📂 栏目体系</h4>
+          <ul>
+            <li><strong>《懒人的100个居家爽点 / 告别隐形家务》</strong>：40–60s 高密度视觉快闪，拉高自然流量天花板。</li>
+            <li><strong>《小户型空间魔术 / 皮薄馅大的小家》</strong>：0.3㎡ 双面柜、89cm 杂物终结柜，主攻精准尺寸抄作业。</li>
+            <li><strong>《第二次装修才懂的避坑》</strong>：对比自己两套房，建立最硬的“过来人”信任。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🎬 剪辑与节奏</h4>
+          <ul>
+            <li><strong>4 个账号中节奏最快、时长最短</strong>：样本 55 条均长 <strong>86.7s</strong>，60s 以内占 20%。</li>
+            <li>高频使用<strong>“1秒1个收纳动作 + 强节奏音效/重复口令”</strong>（如《100个爽点》连续 40 声“好用”，《告别隐形家务》连续 20 个“给XX留个家！”）。</li>
+            <li>甚至大胆用<strong>纯音乐+字幕尺寸标注</strong>（2 条最高赞作品均无口播，靠画面+大字直接封神）。</li>
+          </ul>
+        </div>
+        <div class="strat-box wide">
+          <h4>✍️ 文案（开头实录）</h4>
+          <div class="opening-quote"><span>【强节奏排比洗脑钩子 · 14.7w赞】</span>“给毯子，留个家！给行李箱，留个家！给隔夜衣，留个家！给闲置小家电，留个家！给换季鞋，留个家……”</div>
+          <div class="opening-quote"><span>【两套房反差钩子 · 4.5w赞】</span>“第二次装修，才知道一定要避开的坑。第一次装修，买了一堆的闲置小家电和锅具无处安放。第二次装修，我做了轨道抽电器柜……”</div>
+          <div class="opening-quote"><span>【提问切入商单钩子 · 4.5k赞】</span>“总有人说我家厨房有很多天才设计，其实这些都源自我的懒人初心：下厨动线能不能更短？家务能不能更少？收纳力能不能更强？”</div>
+        </div>
+        <div class="strat-box">
+          <h4>🎯 选题思路</h4>
+          <ul>
+            <li>牢牢咬死<strong>“低精力 / J人秩序感 / 隐形家务 / 小户型死角开发”</strong>。</li>
+            <li>极其克制商业化（商单仅 <strong>12.7%</strong>），且即便接单也必定先送一套全尺寸干货柜子图纸。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🏷️ 标题公式</h4>
+          <ul>
+            <li><strong>强情绪反差对比</strong>：《勤劳一天❗️躺平一年😱48s沉浸式收纳整理》</li>
+            <li><strong>直给懒人爽感词</strong>：《还能这样？懒人彻底告别隐形家务😂》/《用低精力思维搞装修真的太爽了❗️》</li>
+            <li><strong>抄作业承诺词</strong>：《我家收纳力爆棚的极简风小厨房！这期我把所有尺寸都标出来了！》</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: 老王小刘的家 -->
+    <div class="tab-panel" id="tab-laowang">
+      <div class="strat-grid">
+        <div class="strat-box">
+          <h4>📂 栏目体系</h4>
+          <ul>
+            <li><strong>《硬装黄金尺寸 / 装修避坑攻略》</strong>：衣柜尺寸、全屋插座、木纹砖体验，作为账号的“流量蓄水池”。</li>
+            <li><strong>《全品类家电/清洁好物实测》</strong>：占样本近一半（49.1%），覆盖冰箱、空调、马桶、油烟机、电饭煲、洁厕液。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🎬 剪辑与节奏</h4>
+          <ul>
+            <li><strong>极度标准化的工业级节奏</strong>：样本 57 条均长 <strong>116.1s</strong>，0 条小于 60s，65% 集中在 60–120s。</li>
+            <li>常用<strong>双人画外音/交替接龙快剪</strong>，画面在夫妻实拍操作与产品特写之间每 2–3 秒切一次，绝不冷场。</li>
+          </ul>
+        </div>
+        <div class="strat-box wide">
+          <h4>✍️ 文案（开头实录）</h4>
+          <div class="opening-quote"><span>【反骨人设钩子 · 20.1w赞】</span>“我媳妇绝对是装修界的反骨仔，那些设计师口中的标配尺寸，在她眼里都是坑。这不我媳妇连夜整理了衣柜最好用的黄金尺寸图，你们照着抄。”</div>
+          <div class="opening-quote"><span>【快问快答接龙钩子 · 7.8w赞】</span>“你说你在入户门上方留了一个五孔插座，就是为了后期安装监控？对呀。你说你在进门位置留了一个总控开关……对呀。”</div>
+          <div class="opening-quote"><span>【平替揭秘钩子 · 5.6k赞】</span>“市面上的不锈钢冰箱，高低都要好几万，但我媳妇扒到的这款西屋新出的小钢炮 W518，万元内就能拿下。”</div>
+        </div>
+        <div class="strat-box">
+          <h4>🎯 选题思路</h4>
+          <ul>
+            <li>把一切选题收口到<strong>“4招/6个黄金点教你选不踩坑”</strong>，模板化极强，非常利于批量接商务。</li>
+            <li>代价是商单过密（49.1%）导致近 30 天分享量显著低于另两家（日均分享仅 268.7）。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🏷️ 标题公式</h4>
+          <ul>
+            <li><strong>数字+黄金结论</strong>：《分享 6 个超好用的衣柜黄金尺寸！设计师都夸你是内行！》</li>
+            <li><strong>反问劝退+反转真香</strong>：《小户型慎买不锈钢冰箱？？这么选才是真的香》</li>
+            <li><strong>痛点命名法</strong>：《告别家务内耗！》/《懒人的清洁管家！马桶不用刷也能焕然一新》</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: 丁可乐 -->
+    <div class="tab-panel" id="tab-kele">
+      <div class="strat-grid">
+        <div class="strat-box">
+          <h4>📂 栏目体系</h4>
+          <ul>
+            <li><strong>《入住一年/两年真实复盘》</strong>：账号最强护城河，用时间检验过的“依然满意”建立极高说服力。</li>
+            <li><strong>《纯过日子/穷装省钱系列》</strong>：10 万装 105 平、3 万搞定 50 平本地工厂柜子、不留客房。</li>
+            <li><strong>《反常规设计 + 季节家电测评》</strong>：60cm 深餐边柜、800 杂物库、加湿净化器/净水器对比实验。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🎬 剪辑与节奏</h4>
+          <ul>
+            <li>样本 55 条均长 <strong>116.3s</strong>（64% 在 60–120s，31% 在 120–180s），稳重讲解型。</li>
+            <li>偏好<strong>“实景一镜走动讲解 + 实测对比小实验”</strong>（例如开机 10 分钟测卧室湿度变化、直接算两年电费账）。</li>
+          </ul>
+        </div>
+        <div class="strat-box wide">
+          <h4>✍️ 文案（开头实录）</h4>
+          <div class="opening-quote"><span>【时间背书钩子 · 17.6w赞】</span>“分享几个入住一年后依然觉得很实用、很满意的设计。视频有点长，耐心观看哦，正在装修的记得抄作业。”</div>
+          <div class="opening-quote"><span>【时代情绪大词钩子 · 1.2w赞】</span>“全民进入纯过日子时代！像我们家呢，装修为了省钱，没有找品牌的全屋定制，而是直接找了本地工厂……总共花费不到三万……”</div>
+          <div class="opening-quote"><span>【反常识挑战钩子 · 3.6k赞】</span>“哎，我真觉得装修不按常规设计，反而更好用了。就比如餐边柜，常规都是做 30 到 40 厘米深，我偏要做到 60 厘米……”</div>
+        </div>
+        <div class="strat-box">
+          <h4>🎯 选题思路</h4>
+          <ul>
+            <li>核心抓手是<strong>“不拼面子拼好住 / 算清长期持有成本”</strong>（省电费、省耗材、不留无效客房）。</li>
+            <li>会用“叫丁可乐的博主总结的有效装修……”这种第三人称/强肯定语气直接给观众做总结清单。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>🏷️ 标题公式</h4>
+          <ul>
+            <li><strong>入住时间验证法</strong>：《入住一年！分享几个依然很满意的装修设计。》</li>
+            <li><strong>价值观主张法</strong>：《全民进入纯过日子时代！不拼牌面，只拼好住》</li>
+            <li><strong>反常识+情绪呼唤</strong>：《装修的时候要有去家务化的概念！》/《停！这种难拆洗的加湿器谁还在用哇！》</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: 横向规律总结 -->
+    <div class="tab-panel" id="tab-cross">
+      <div class="strat-grid">
+        <div class="strat-box">
+          <h4>1. 栏目共性：一定要有“尺寸/避坑蓄水池”</h4>
+          <ul>
+            <li>4 个账号无一例外，流量最高的全是<strong>“可抄作业的硬装/柜体尺寸与去家务化总纲”</strong>（13万–35万赞），而非纯产品测评。</li>
+            <li>没有蓄水池纯发家电（如老王小刘商单占 49.1%），自然分享率会迅速下滑。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>2. 文案开头共性：前 3 秒必须出现以下 4 选 1</h4>
+          <ul>
+            <li><strong>反常规否定</strong>（别跟风/不是多智能而是防智障/偏不做常规尺寸）</li>
+            <li><strong>极度具象的日常烦躁</strong>（脚底板黑漆漆/做顿饭走几千步/刷马桶酷刑）</li>
+            <li><strong>低精力/省钱大词</strong>（躺平一年/纯过日子时代/懒人初心）</li>
+            <li><strong>他者惊叹/对话反问</strong>（朋友问怎么这么懂事/你说你在XX留插座？）</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>3. 剪辑共性：80–120 秒最稳，45–60 秒最易破圈</h4>
+          <ul>
+            <li>60–120s 占 4 家主力作品的 52%–65%，最适合“40%干货+60%产品”的商单节奏。</li>
+            <li>而 45–60s 纯干货快剪（一只芋圆仔 20% 作品在 60s 内）则是冲破 10 万赞拉新的最强武器。</li>
+          </ul>
+        </div>
+        <div class="strat-box">
+          <h4>4. 标题共性：场景词 + 数字反差 + 身份标签</h4>
+          <ul>
+            <li>高频热词：<code>去家务化 / 隐形家务 / 懒人 / 纯过日子 / 低精力 / 抄作业 / 尺寸 / 入住X年 / 避坑</code>。</li>
+            <li>把抽象功能翻译成空间数字反差：<code>0.7㎡塞100双鞋</code>、<code>32cm极简餐边柜</code>、<code>50平不到3万</code>。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="sec5">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">ACTION PLAN FOR 大岚的家</span>
+        <h2 class="sec-title">给「大岚的家」可直接落地的 4 条借力打法</h2>
+        <p class="sec-desc">结合大岚的家当前优势（近 30 天日均赞 10,835、日均分享 7,525 已稳居第一梯队），守住高分享的同时放大变现与爆款率。</p>
+      </div>
+    </div>
+
+    <div class="action-grid">
+      <div class="act-card">
+        <h4><span class="act-num">1</span>守住“25%–30% 商单红线”，用 45–56s 短快闪做自然流量蓄水池</h4>
+        <p>对比可见：一只芋圆仔商单仅 12.7%、均长 87s，日均赞高达 1.7 万；老王小刘商单达 49.1%，日均分享跌至 269。建议大岚的家每接 1 条团购/商单，必配 2–3 条 45–60 秒纯“去家务化/邪修平替/猫毛对抗”短爆款，保持高转赞比。</p>
+      </div>
+      <div class="act-card">
+        <h4><span class="act-num">2</span>直接复用“50% 干货外壳 + 50% 产品”商单结构</h4>
+        <p>讲吸尘器前先给《89cm杂物柜精确尺寸》（一只芋圆仔）；讲客厅冰箱前先展示《餐边柜收纳改造》（桃子的家）；讲空调前先晒《本地工厂省钱算账》（丁可乐）。以后你接冰箱/扫地机/净化器团购时，全部套进对应的“柜体尺寸/去家务化痛点”外壳里讲。</p>
+      </div>
+      <div class="act-card">
+        <h4><span class="act-num">3</span>把“养猫+自嘲防杠”打造成比 4 大标杆更鲜明的差异化护城河</h4>
+        <p>Top 4 标杆里除了丁可乐外大多偏向“秩序感极简J人”，评论区常被吐槽“装了柜子我就忘了/南方发霉/打扫累”。大岚的家本身就有“暴躁铲屎官+爱干净又怕麻烦的纯过日子人”人设，在口播里主动把猫毛、低精力懒得擦、预算账摊开说，真实感更强。</p>
+      </div>
+      <div class="act-card">
+        <h4><span class="act-num">4</span>补齐“入住 1 年回头看”与“反常规黄金尺寸”两大高收藏栏目</h4>
+        <p>参考丁可乐（17.6w赞）的《入住一年仍满意设计》和老王小刘（20.1w赞）的《衣柜黄金尺寸》，这两个母题天然高收藏、高转发，且极其适合作为你后端“装修资料/团购群”的私域引流口。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    孔德曦 · 家装账号研究 &nbsp; / &nbsp; 2026.12.09 &nbsp; <a href="../index.html#process">返回作品集 ↗</a>
+  </div>
+</footer>
+<script>
+const anchors = [...document.querySelectorAll('.nav-link')];
+function update() {
+  const target = anchors.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= 105).pop() || anchors[0];
+  if (target.hasAttribute('aria-current')) return;
+  anchors.forEach(a => a.removeAttribute('aria-current'));
+  target.setAttribute('aria-current','location');
+  const nav = target.parentElement;
+  nav.scrollLeft = target.offsetLeft - (nav.clientWidth-target.offsetWidth)/2;
+}
+addEventListener('scroll',update,{passive:true});
+update();
+</script>
+</body>
+</html>

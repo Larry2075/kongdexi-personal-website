@@ -1,72 +1,39 @@
-# 孔德曦的个人网站
+# 孔德曦 · IP 编导作品集
 
-中文个人主页，使用原生 HTML、CSS 和 JavaScript，无需安装依赖或构建。
-
-## 当前网站
-
-- GitHub Pages：https://larry2075.github.io/kongdexi-personal-website/
-- Sites：https://kongdexi.happypixie20.chatgpt.site
-
-## 本地运行
-
-在仓库根目录执行：
+网站是一个独立的静态目录。可直接打开 `dist/index.html`，无需安装依赖或构建。也可以在项目根目录启动只在本机访问的预览。
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-打开 http://127.0.0.1:8765 。按 Ctrl+C 停止服务。
+预览地址为 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。本地内容含个人照片、联系方式和项目资料。网站发布与预览分开进行。
 
-也可直接打开 `dist/index.html` 查看；复制号码功能建议通过本地服务器使用。
+## 内容与维护
 
-## 文件结构
+- `dist/index.html` 包含全屏近照、滚动姓名、三部代表作品、五条补充作品、现场手记、项目数据、个人实验及联系方式。姓名旁的红色字为装饰字标。横幅每 32 秒循环一次，离开首屏或切换到后台时暂停。
+- `dist/intro.js` 保留多语言问候和弧形揭幕。可跳过、按 Esc 退出或从页尾重播。开启减少动态效果或直接定位到章节会跳过开场。
+- `dist/motion.js` 负责首页视差、姓名横幅暂停与续播、导航、分镜翻阅、原始资料查看、联系方式复制和延迟载入。
+- `dist/frames.js` 收录三条原片的 36 张分镜对应的口播节选和编导说明。时间为参考位置，逐镜说明结合分镜脚本和实拍画面整理。
+- `dist/style.css` 包含电脑、平板、手机和减少动态效果的样式。
+- `dist/assets/` 保存网页使用的 WebP、AVIF 和 SVG。分镜缩略图每片合用一张小图，只为选中的镜头载入对应大图。
+- `dist/research/index.html` 是飞书作品集附件的网页阅读版，保留四个对标账号的分析及原片链接，可直接在本地阅读。
 
-- `dist/index.html`：当前精致动效版页面及个人信息。
-- `dist/style.css`：响应式布局、视觉样式、动画和减少动态效果支持。
-- `dist/motion.js`：鼠标跟随、按钮吸附、滚动入场、卡片弹层和电话复制。
-- `dist/world.js`：此前小车互动版脚本，保留备份。
-- `local-archive/motion-v3/`：上一版完整精致动效网页。
-- `local-archive/namecard-v1.html`：最初的个人名片版。
-- `local-archive/playground-v2/`：完整小车互动版，可单独运行。
-- `.openai/hosting.json`：现有 Sites 发布配置。
+抖音原片、Violet 仓库和重庆场景在点击链接时才访问外站。站内不依赖飞书登录或临时图片地址。请使用支持 AVIF 的现代浏览器。
 
-## 查看小车旧版
+## 核对数据
+
+三条代表作的互动数取自《作品集》内保留的平台截图。账号粉丝规模、在职期间团队产出和 2026 年 10–11 月个人主导作品分别统计。年龄占比和偏好以抖音粉丝画像截图为准。商业合作的刊例报价不代表个人收入。
+
+## 发布与历史版本
+
+- [GitHub Pages](https://larry2075.github.io/kongdexi-personal-website/) 通过 `.github/workflows/pages.yml` 部署。推送包含 `dist/` 改动的 `main` 分支会更新公开网站。
+- [Sites](https://kongdexi.happypixie20.chatgpt.site) 沿用独立的发布流程，配置在 `.openai/hosting.json`。
+- 早期名片、小车和旧个人页可从 `local-archive/` 或 Git 历史查看。预览目录只包含作品集。
+
+验证脚本语法可在根目录运行以下命令。
 
 ```sh
-python3 -m http.server 8766 --bind 127.0.0.1 --directory local-archive/playground-v2
+node --check dist/intro.js
+node --check dist/motion.js
+node --check dist/frames.js
 ```
-
-打开 http://127.0.0.1:8766 。
-
-## 修改与发布
-
-修改姓名、电话和文案主要编辑 `dist/index.html`；复制号码中的号码还需要同步修改 `dist/motion.js`。当前静态网站的完整文件位于 `dist/`，可以部署到支持静态网站的服务。推送 `main` 分支中 `dist/` 的修改后，GitHub Actions 会自动部署到 GitHub Pages；也可在 Actions 页面手动运行部署。Sites 地址需要通过原发布流程单独更新。
-
-## 版本与备份
-
-此仓库保存所有网站源码与历史版本，Git 提交历史记录后续更改。旧版中的外部字体依赖网络；当前动效版无需外部依赖。仓库已按所有者要求公开，其中包含网站上的姓名和联系电话。
-
-## 当前设计
-
-以 Dennis Snellenberg 的页面组织为参考重建：灰色全屏首屏、原创金属 K 字形、循环横移姓名、多语言开场和弧形退场、白底介绍与悬停作品列表、横向滚动图集、深色联系区及蓝色磁性按钮。所有展示内容为孔德曦的个人信息及实际网站历史版本，不包含虚构职业或项目。
-
-开场可按 Esc 或点击跳过；页脚可以重播。系统启用减少动态效果时会直接显示页面。当前主页资源均为本地文件，无第三方字体或图片依赖。
-
-- `dist/experiments/archive/`：上一版黑白红个人档案。
-- `dist/experiments/playground/`：小车互动版。
-- `dist/experiments/namecard/`：最初名片版。
-- `local-archive/personal-archive-v5/`：此次改版前的源码备份。
-
-## 个人资料与照片
-
-页面使用所有者提供的资料，加入动漫、手办与周边兴趣，以及俄罗斯交换经历。正文未补写未经提供的学校、专业和交换日期。`dist/assets/photos/` 为网页使用的本地照片；首屏人像使用所有者确认的双人近景合照右侧人物，经过背景移除处理。当前网页使用自然修饰版 `kongdexi-portrait-retouched.png`，调整肤色、泛红与光线，保留五官、发型和皮肤质感；原抠图 `kongdexi-portrait.png` 继续保留。修饰工具与完整提示词记录在 `local-archive/portrait-retouch.md`。原始合照和飞书登录数据不存入仓库。
-
-照片查看器支持鼠标、左右方向键、Esc 关闭和焦点返回。
-
-
-## 正文照片背景
-
-首页首屏保留原有背景。关于、故事、兴趣、横向相册、联系区和页脚共用所有者提供的 `dist/assets/photos/russia-building-background.jpg`，以固定背景保持照片比例，浅色遮罩保证正文可读，联系区使用深色遮罩。原照片未经改图处理。
-
-
-“生活切片”相册收录 15 张照片：原资料中的风景、展览和动漫周边照片，以及后来提供的建筑照片。支持横向滚动、左右按钮和点击放大；竖幅照片完整显示。图像均使用本地文件并延迟加载。
