@@ -16,7 +16,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 - `dist/frames.js` 收录三条原片的 36 张分镜对应的口播节选和编导说明。时间为参考位置，逐镜说明结合分镜脚本和实拍画面整理。
 - `dist/style.css` 包含电脑、平板、手机和减少动态效果的样式。
 - `dist/assets/` 保存网页使用的 WebP、AVIF 和 SVG。分镜缩略图每片合用一张小图，只为选中的镜头载入对应大图。
-- `dist/assets/films/` 存放 Violet 与重庆街头的 20 秒介绍片。两支网页用的 H.264 / AAC 文件合计约 3.30 MB。点击封面才会创建播放器，切到后台会暂停，关闭会卸载视频。1080p 母版和渲染工程留在本机。
+- `dist/assets/films/` 存放 Violet 与重庆街头的 20 秒介绍片。两支网页用的 H.264 / AAC 文件合计约 3.30 MB。点击封面才会创建播放器，切到后台会暂停，关闭会卸载视频。Violet 封面沿用工作台截图，可通过「查看截图」单独放大。
 - `dist/research/index.html` 是飞书作品集附件的网页阅读版，保留四个对标账号的分析及原片链接，可直接在本地阅读。
 
 [编导现场](https://larry2075.github.io/kongdexi-personal-website/#process) 按选题、分镜、实拍和归档排列。每项手记用 `data-note` 关联配图，调整顺序时请同时核对首项的预览图与文案。

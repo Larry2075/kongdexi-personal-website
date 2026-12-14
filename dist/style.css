@@ -290,12 +290,14 @@ details[open]>summary .icon { transform: rotate(45deg) scale(.92) }
 /* A click opens one native player, covers stay ordinary, deferred images. */
 .demo { display: block; position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #1a2935; color: white }
 .demo img { height: 100%; width: 100%; object-fit: cover; transition: transform .75s var(--ease) }
+.demo.violet { display: grid; place-items: center; background: #ded8cb }
+.demo.violet img { width: 85%; height: auto; border-radius: 5px; box-shadow: 0 12px 28px #251e1026,0 1px 5px #251e1014 }
 .preview-bar { position:absolute; inset:auto 0 0; display:flex; align-items:center; gap:13px; padding: 12% 4.6% 4.1%; background:linear-gradient(transparent,#080e16c2); font-size:15px; font-weight:500; letter-spacing:.05em }
 .preview-play { display:grid; place-items:center; width:clamp(41px,3.6vw,55px); aspect-ratio:1; border-radius:50%; color:var(--ink); background:var(--paper); transition:color .32s,background .32s,scale .35s var(--ease) }
 .preview-play .icon { width:36%; height:auto; aspect-ratio:1; translate: 4% 0 }
 .preview-bar time { margin-left:auto; font: 500 13px var(--mono); letter-spacing:.06em }
-.demo-title { margin:24px 0 8px; color:var(--ink) }
-.demo-title h3 { font-size:clamp(26px,2.35vw,38px);font-weight:550;letter-spacing:-.03em }
+.demo-title { margin:24px 0 8px; color:var(--ink); gap:clamp(12px,1.5vw,24px) }
+.demo-title h3 { margin-right:auto; font-size:clamp(26px,2.35vw,38px);font-weight:550;letter-spacing:-.03em }
 .visit { display:inline-flex; align-items:center; gap:8px; min-height:42px; font-size:14px; font-weight:500; white-space:nowrap }
 .experiment p { max-width: 35em }
 #cinema { --head:68px; width:min(1140px,94vw,calc((92dvh - var(--head)) * 16 / 9)); color:var(--paper); background:#121311; border-radius:5px; --line:#ffffff4a; box-shadow:0 22px 100px #09090840 }
@@ -597,8 +599,9 @@ html:has(:target) :is(#works,#process,#results,#lab,footer) { content-visibility
   nav a:hover:after { transform: scale(1) }
   .top-link:hover,.circle:hover { background: var(--ink); color: white; border-color: var(--ink) }
   .cta:hover { background: #d93918 }
-  .text-link:hover .icon,.top-link:hover .icon,.film-actions button:hover .icon,.demo-title:hover .icon,.contact-sheet button:hover .icon,.visit:hover .icon { transform: translate(2px,-2px) }
+  .text-link:hover .icon,.top-link:hover .icon,.film-actions button:hover .icon,.contact-sheet button:hover .icon,.visit:hover .icon { transform: translate(2px,-2px) }
   .film-actions>*:hover,.extra:hover,.footnote a:hover,.footnote button:hover,.contacts button:hover,.contacts a:hover { color: #ff7659 }
+  .demo-title button:hover .icon { transform: scale(1.12) }
   .jacket:hover img,.demo:hover img { transform: scale(1.04) }
   .notes summary:hover small,.notes .text-link:hover,.outcomes .text-link:hover,.profile .text-link:hover { color: #bb2f12 }
   .filmstrip button:hover { opacity: 1 }

@@ -186,6 +186,7 @@
   });
 
   const archive = {
+    violet: [['violet','Violet · 内容提取工作台']],
     set: [['set-entry','拍摄现场 · 玄关鞋架布景'],['set-air','拍摄现场 · 空气净化器摆位']],
     research: [['topics','选题库 · 按创作时间整理'],['peers','同赛道账号对照表'],['benchmarks','家装热门作品 · 标题和选题分类']],
     scripts: [['script','去家务化设计 · 分镜脚本节选'],['brief','苏泊尔 C65 · 分镜脚本节选']],
@@ -242,7 +243,8 @@
     slide = mod(pos,n);
     const [name,alt] = collection[slide];
     zoom(false);
-    image.src = 'assets/'+(collection === archive.set ? 'images' : 'proofs')+'/'+name+'.avif';
+    const folder = collection === archive.set || collection === archive.violet ? 'images' : 'proofs';
+    image.src = 'assets/'+folder+'/'+name+'.avif';
     image.alt = alt;
     $('proof-description').textContent = alt;
     $('proof-num').textContent = two(slide+1)+' / '+two(n);
@@ -280,7 +282,7 @@
       if (!cinema.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       releaseFilm();
-      const card = link.closest('article'), project = card.querySelector('.visit');
+      const card = link.closest('article'), project = card.querySelector('a.visit');
       const visit = $('film-visit');
       visit.href = project.href;
       visit.replaceChildren(...Array.from(project.childNodes, n => n.cloneNode(true)));
