@@ -1,5 +1,9 @@
 # 孔德曦 · IP 编导作品集
 
+**在线作品集**　[https://larry2075.github.io/kongdexi-personal-website/](https://larry2075.github.io/kongdexi-personal-website/)
+
+## 本地预览
+
 网站是一个独立的静态目录。可直接打开 `dist/index.html`，无需安装依赖或构建。也可以在项目根目录启动只在本机访问的预览。
 
 ```sh
